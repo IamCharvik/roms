@@ -154,15 +154,18 @@ for required_path in \
   vendor/xiaomi/gemstone \
   vendor/xiaomi/sm6375-common \
   kernel/xiaomi/sm6375 \
-  hardware/xiaomi \
-  vendor/lineage-priv/keys/keys.mk; do
+  hardware/xiaomi; do
   test -e "${required_path}" || {
     echo "ERROR: synced path is missing: ${required_path}" >&2
     exit 1
   }
 done
 
-echo "Signing key: $(openssl x509 -in vendor/lineage-priv/keys/testkey.x509.pem -noout -fingerprint -sha256)"
+if [ -f vendor/lineage-priv/keys/testkey.x509.pem ]; then
+  echo "Signing key: $(openssl x509 -in vendor/lineage-priv/keys/testkey.x509.pem -noout -fingerprint -sha256)"
+else
+  echo "Signing key: default (no vendor/lineage-priv keys; using build testkey)"
+fi
 
 echo "==> Preparing ${DEVICE}"
 install_pillow_if_missing

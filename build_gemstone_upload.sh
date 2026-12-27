@@ -28,9 +28,6 @@ echo "Local manifest done"
 # No -j flag, let repo use all cores. Retry once if the sync flakes out.
 repo sync --force-sync --no-clone-bundle --no-tags || repo sync --force-sync --no-clone-bundle --no-tags
 
-# Pull any LFS files so prebuilts don't come out corrupt
-repo forall -c 'git lfs pull'
-
 export BUILD_USERNAME=elija
 export BUILD_HOSTNAME=$(hostname)
 export TZ="Asia/Kolkata"

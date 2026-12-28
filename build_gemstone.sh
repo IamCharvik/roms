@@ -1,8 +1,7 @@
 #!/bin/bash
 set -e
 
-# GarudaOS build for gemstone. Just run this on any decent linux
-# server in a tmux session, it syncs everything and builds the ROM.
+exec > >(tee -a "$HOME/build.log") 2>&1
 
 DEVICE=gemstone
 ROM_BRANCH=lineage-24.0
